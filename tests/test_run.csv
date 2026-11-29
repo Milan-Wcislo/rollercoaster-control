@@ -1,0 +1,15 @@
+time_ms,zone,train_id,event,weight_kg,sensor_status
+0,Station,1,DEPARTURE_REQUEST,950,OK
+0,Lift Hill,1,ENTER,950,OK
+5000,Lift Hill,3,READING,-50,ERROR
+10000,Lift Hill,1,EXIT,950,OK
+10000,Main Track,1,ENTER,950,OK
+10000,Station,2,DEPARTURE_REQUEST,1100,OK
+10000,Lift Hill,2,ENTER,1100,OK
+20000,Lift Hill,2,EXIT,1100,OK
+20000,Main Track,2,ENTER,1100,OK
+40000,Main Track,1,EXIT,950,OK
+40000,Station Brakes,1,ENTER,950,OK
+40000,Main Track,2,ENTER,1100,OK
+40500,Station Brakes,1,EXIT,950,OK
+40500,Station,1,ENTER,950,OK
