@@ -1,4 +1,5 @@
 """Jakub 3.0: Generator pliku test_run.csv"""
+"""Wersja wstępna, kod do skrócenia"""
 
 import csv
 import random
