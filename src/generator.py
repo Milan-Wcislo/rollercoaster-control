@@ -134,7 +134,7 @@ def generator(rows, seed, err_percentage):
         elif r == 5:
             data1[i][5] = random.choice(["ERROR", "OFFLINE", ""])
 
-    with open("test_run.csv", mode="w", newline="", encoding="utf-8") as f:
+    with open("tests/test_run.csv", mode="w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";")
         writer.writerow(["time_ms", "zone", "train_id", "event", "weight_kg", "sensor_status"])
         for i in data1:
