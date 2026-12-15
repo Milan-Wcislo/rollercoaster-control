@@ -1,17 +1,6 @@
 from __future__ import annotations
 
 
-class TrackSegment:
-    def __init__(self, segment_type: str, name: str, duration_ms: int, g_force: float = 1.0):
-        self.segment_type: str = segment_type
-        self.name: str = name
-        self.duration_ms: int = duration_ms
-        self.g_force: float = g_force
-
-    def __repr__(self):
-        return f"TrackSegment('{self.name}', type='{self.segment_type}', {self.duration_ms}ms)"
-
-
 class Train:
     def __init__(self, train_id: int, weight_kg: float):
         self.train_id: int = train_id
@@ -26,32 +15,31 @@ class Train:
         elapsed_ms = current_time_ms - self.zone_entered_at_ms
         return self.current_zone.get_segment_at(elapsed_ms)
 
-    def __repr__(self):
-        zone_name = self.current_zone.name if self.current_zone else "Out of track"
-        return f"Train(id={self.train_id}, weight={self.weight_kg}kg, zone='{zone_name}')"
+    # def __repr__(self):
+    #     zone_name = self.current_zone.name if self.current_zone else "Out of track"
+    #     return f"Train(id={self.train_id}, weight={self.weight_kg}kg, zone='{zone_name}')"
 
 
 class Zone:
-    """Seperates main track from other important zones like station, lift, brakes"""
+    """Seperates a track to segments"""
 
     def __init__(
         self,
         name: str,
-        segments: list[TrackSegment],
+        segment_type: str, 
+        duration_ms: int, 
+        g_force: float = 1.0,
         max_weight_kg: float | None = None,
     ):
-        if not segments:
-            raise ValueError(f"Strefa '{name}' musi zawierać co najmniej jeden odcinek.")
         self.name: str = name
-        self.segments: list[TrackSegment] = segments
+        self.segment_type: str = segment_type
+        self.name: str = name
+        self.duration_ms: int = duration_ms
         self.max_weight_kg: float | None = max_weight_kg
         self.occupied_by: Train | None = None
         self.occupied_until_ms: int | None = None
-
-    @property
-    def duration_ms(self):
-        return sum(seg.duration_ms for seg in self.segments)
-
+        # self.g_force: float = g_force
+    
     def get_segment_at(self, elapsed_ms: int):
         """Returns the segment corresponding to elapsed_ms since entering the zone."""
         if elapsed_ms < 0:
@@ -63,6 +51,7 @@ class Zone:
                 return segment
         return self.segments[-1]
 
+    #TODO 1 Można przenieść do Bartka
     def is_free(self, current_time_ms: int):
         """Checks if zone is empty"""
         if self.occupied_by is None:
@@ -82,12 +71,13 @@ class Zone:
         self.occupied_by = None
         self.occupied_until_ms = None
 
-    def __repr__(self):
-        status = f"occupied by #{self.occupied_by.train_id}" if self.occupied_by else "free"
-        return f"Zone('{self.name}', segments={len(self.segments)}, duration={self.duration_ms}ms, {status})"
+    # def __repr__(self):
+    #     status = f"occupied by #{self.occupied_by.train_id}" if self.occupied_by else "free"
+    #     return f"Zone('{self.name}', segments={len(self.segments)}, duration={self.duration_ms}ms, {status})"
 
 
 class Track:
+    """Whole track"""
     def __init__(self, zones: list[Zone]):
         if not zones:
             raise ValueError("Track must have at least 1 zone")

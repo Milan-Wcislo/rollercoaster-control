@@ -16,7 +16,7 @@ def main(test_path, track_layout_path) -> None:
     events, rejected_logs = load_sensor_events(
         test_path,
         track=track,
-        known_train_ids=set(known_trains.keys()),
+        known_train_ids=known_trains.keys(),
     )
 
     for event in events:

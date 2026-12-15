@@ -119,20 +119,20 @@ def generator(rows, seed, err_percentage):
     x = int(rows * err_percentage)
     i_list = [i for i in range(rows)]
     r_list = random.sample(i_list, x)
-    for i in r_list:
-        r = random.randint(0, 5)
-        if r == 0:
-            data1[i][0] = random.choice(["abc", "", "ERROR", "-50"])
-        elif r == 1:
-            data1[i][1] = random.choice(["Unknown_Zone", ""])
-        elif r == 2:
-            data1[i][2] = random.choice(["3", "-1", "abc", ""])
-        elif r == 3:
-            data1[i][3] = random.choice(["UNKNOWN", ""])
-        elif r == 4:
-            data1[i][4] = random.choice([0, -50, "NA", "", None])
-        elif r == 5:
-            data1[i][5] = random.choice(["ERROR", "OFFLINE", ""])
+    # for i in r_list:
+    #     r = random.randint(0, 5)
+    #     if r == 0:
+    #         data1[i][0] = random.choice(["abc", "", "ERROR", "-50"])
+    #     elif r == 1:
+    #         data1[i][1] = random.choice(["Unknown_Zone", ""])
+    #     elif r == 2:
+    #         data1[i][2] = random.choice(["3", "-1", "abc", ""])
+    #     elif r == 3:
+    #         data1[i][3] = random.choice(["UNKNOWN", ""])
+    #     elif r == 4:
+    #         data1[i][4] = random.choice([0, -50, "NA", "", None])
+    #     elif r == 5:
+    #         data1[i][5] = random.choice(["ERROR", "OFFLINE", ""])
 
     with open("test_run.csv", mode="w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";")
@@ -140,3 +140,5 @@ def generator(rows, seed, err_percentage):
         for i in data1:
             writer.writerow(i)
     return None
+
+generator()
