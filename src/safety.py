@@ -28,7 +28,7 @@ class SafetyController:
             (True, "OK")                 -> pociąg może odjechać
             (False, "powód odrzucenia")  -> odjazd zablokowany
         """
-        limit = station.max_weight_kg
+        limit = station.max_weight
 
         # Jeżeli strefa nie ma ustawionego limitu (None), to nie ma czego sprawdzać
         # i przepuszczamy pociąg.
@@ -98,7 +98,7 @@ class SafetyController:
 
         # Kiedy pociąg dojechałby do stacji, gdyby nic go nie zatrzymało:
         # moment wjazdu na hamulce + czas przejazdu przez hamulce.
-        arrival_ms = current_time_ms + brakes_zone.duration_ms
+        arrival_ms = current_time_ms + brakes_zone.max_duration_ms
 
         # Sprawdzamy stację na moment PRZYJAZDU, a nie "teraz" - bo jeśli
         # stacja zwolni się zanim dojedziemy, to nie ma powodu zatrzymywać pociągu.

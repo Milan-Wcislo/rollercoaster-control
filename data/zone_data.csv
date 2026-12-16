@@ -1,6 +1,5 @@
 id,seg_type,name,length,min_speed,max_weight,max_duration_ms
-1,station,station,10,0,1200,0
+1,station,station,10.5,0,1200,0
 2,lift,lift,50,0,0,10000
-3,main_track,drop,70,120,0,6000
-4,main_track,left-turn,50,100,0,3000
-5,brakes,breaks,15,0,0,4000
+3,main_track,main_track,70.5,90,0,6000
+4,brakes,breaks,15.3,0,0,4000
