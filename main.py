@@ -21,7 +21,7 @@ def main(test_path, track_layout_path) -> None:
         train = known_trains[event.train_id]
         zone = track.get_zone(event.zone)
         train.weight_kg = event.weight_kg
-        prefix = f"{event.time_ms:>6} ms | Train #{train.train_id} | {zone.name:<15} |"
+        prefix = f"{event.time_ms:>6} ms | Train #{train.train_id} | {zone.name:} |"
 
         if event.event == "DEPARTURE_REQUEST":
             ok, msg = safety.check_station_weight(train, zone)
@@ -48,8 +48,8 @@ def main(test_path, track_layout_path) -> None:
                 print(f"{prefix} EXIT")
 
     print("\n--- REJECTED SENSOR READINGS ---")
-    for err in rejected_logs:
-        print(err)
+    for error in rejected_logs:
+        print(error)
 
 
 if __name__ == "__main__":

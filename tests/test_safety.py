@@ -1,13 +1,15 @@
+# py -m unittest tests.test_safety -v
+
 import unittest
 
-from src.models import Track, TrackSegment, Zone, Train
+from src.models import Track, Zone, Train
 from src.safety import SafetyController
 
 
 def make_track() -> Track:
-    station = Zone("Station", [TrackSegment("station", "Station", 5000)], max_weight_kg=1000.0)
-    lift = Zone("Lift Hill", [TrackSegment("lift", "Lift Hill", 10000)])
-    brakes = Zone("Station Brakes", [TrackSegment("brakes", "Station Brakes", 3000)])
+    station = Zone("station", "Station", 20, max_weight=1000.0, max_duration_ms=5000)
+    lift = Zone("lift", "Lift Hill", 50, max_duration_ms=10000)
+    brakes = Zone("brakes", "Station Brakes", 15, max_duration_ms=3000)
     return Track([station, lift, brakes])
 
 
@@ -15,7 +17,7 @@ class TestStationWeight(unittest.TestCase):
     def setUp(self):
         self.track = make_track()
         self.safety = SafetyController(self.track)
-        self.station = self.track.get_zone("Station")
+        self.station = self.track.get_zone("station")
 
     def test_lighter_train_ok(self):
         ok, msg = self.safety.check_station_weight(Train(1, 950.0), self.station)
@@ -36,7 +38,7 @@ class TestStationWeight(unittest.TestCase):
         self.assertFalse(ok)
 
     def test_no_limit_means_ok(self):
-        lift = self.track.get_zone("Lift Hill")
+        lift = self.track.get_zone("lift")
         ok, _ = self.safety.check_station_weight(Train(2, 99999.0), lift)
         self.assertTrue(ok)
 
@@ -45,7 +47,7 @@ class TestCanEnterZone(unittest.TestCase):
     def setUp(self):
         self.track = make_track()
         self.safety = SafetyController(self.track)
-        self.lift = self.track.get_zone("Lift Hill")
+        self.lift = self.track.get_zone("lift")
         self.t1 = Train(1, 950.0)
         self.t2 = Train(2, 900.0)
 
@@ -75,8 +77,8 @@ class TestBrakingBeforeStation(unittest.TestCase):
     def setUp(self):
         self.track = make_track()
         self.safety = SafetyController(self.track)
-        self.station = self.track.get_zone("Station")
-        self.brakes = self.track.get_zone("Station Brakes")
+        self.station = self.track.get_zone("station")
+        self.brakes = self.track.get_zone("brakes")
         self.t1 = Train(1, 950.0)
         self.t2 = Train(2, 900.0)
 

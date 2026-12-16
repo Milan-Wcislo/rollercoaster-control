@@ -8,8 +8,8 @@ class SafetyController:
         self.track = track
 
     def check_station_weight(self, train: Train, station: Zone) -> tuple[bool, str]:
-        """Verify that train.weight_kg does not exceed station.max_weight_kg."""
-        limit = station.max_weight_kg
+        """Verify that train.weight_kg does not exceed station.max_weight."""
+        limit = station.max_weight
         if limit is None:
             return True, "OK"
 
@@ -41,7 +41,7 @@ class SafetyController:
     def process_braking_before_station(self, train: Train, brakes_zone: Zone, current_time_ms: int) -> str:
         """Let the train into the station if it is clear on arrival, otherwise hold it on the brakes."""
         station = self.track.get_next_zone(brakes_zone)
-        arrival_ms = current_time_ms + brakes_zone.duration_ms
+        arrival_ms = current_time_ms + brakes_zone.max_duration_ms
 
         if self._is_free_at(station, arrival_ms):
             return f"BRAKING: station clear, arriving at {arrival_ms} ms"
