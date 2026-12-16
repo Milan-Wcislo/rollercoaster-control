@@ -1,5 +1,9 @@
-from .models import Track, TrackSegment, Zone
+try:
+    from .models import Zone, Track
+except ImportError:
+    from models import Zone, Track
 import csv
+
 
 def create_track(path: str):
     with open(path, encoding="utf-8") as f:
@@ -11,48 +15,51 @@ def create_track(path: str):
     main_track_segments = []
 
     for segment in data:
-        seg_id, seg_type, name, length, min_speed, max_weight, g_force, duration_ms = segment
+        seg_id, segment_type, name, length, min_speed, max_weight, max_duration_ms = segment
 
-        duration_ms = int(duration_ms)
-        g_force = float(g_force)
+        max_duration_ms = int(max_duration_ms)
         max_weight = float(max_weight) if max_weight else None
 
-        if seg_type != "main_track" and main_track_segments:
-            zones.append(Zone(name="Main Track", segments=main_track_segments))
-            main_track_segments = []
-
-        match seg_type:
+        match segment_type:
             case "station":
                 new_zone = Zone(
                     name=name,
-                    segments=[TrackSegment(name, seg_type, duration_ms, g_force)],
-                    max_weight_kg=max_weight,
+                    length=length,
+                    segment_type=segment_type,
+                    max_duration_ms=max_duration_ms,
+                    max_weight=max_weight
                 )
                 zones.append(new_zone)
 
             case "lift":
                 new_zone = Zone(
                     name=name,
-                    segments=[TrackSegment(name, seg_type, duration_ms, g_force)],
+                    length=length,
+                    segment_type=segment_type,
+                    max_duration_ms=max_duration_ms,
                 )
                 zones.append(new_zone)
 
             case "main_track":
-                main_track_segments.append(
-                    TrackSegment(name, seg_type, duration_ms, g_force)
+                new_zone = Zone(
+                    name=name,
+                    length=length,
+                    segment_type=segment_type,
+                    max_duration_ms=max_duration_ms,
+                    min_speed=min_speed
                 )
+                zones.append(new_zone)
 
             case "brakes":
                 new_zone = Zone(
                     name=name,
-                    segments=[TrackSegment(name, seg_type, duration_ms, g_force)],
+                    length=length,
+                    segment_type=segment_type,
+                    max_duration_ms=max_duration_ms,
                 )
                 zones.append(new_zone)
 
             case _:
-                raise ValueError(f"Nieznany typ odcinka w CSV: {seg_type}")
-
-    if main_track_segments:
-        zones.append(Zone(name="Trasa glowna", segments=main_track_segments))
+                raise ValueError(f"Nieznany typ odcinka w CSV: {segment_type}")
 
     return Track(zones)
